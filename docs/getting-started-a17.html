@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Getting Started | Android* 17 Base BSP</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<nav class="nav-bar">
+  <div class="container">
+    <div class="nav-logo"><img class="nav-logo-img" src="assets/intel-logo-classic-blue.svg" alt="Intel" width="51" height="20">edge-aosp-bsp</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Overview</a></li>
+      <li><a href="release-notes.html">Release Notes</a></li>
+      <li><a href="getting-started.html" class="active">Getting Started</a></li>
+      <li><a href="developer-guide.html">Developer Guide</a></li>
+      <li><a href="support.html">Support</a></li>
+      <li><a href="disclaimer.html">Disclaimer</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="container">
+  <div class="breadcrumb"><a href="index.html">Overview</a><span class="sep">/</span><a href="getting-started.html">Getting Started</a><span class="sep">/</span><span class="current">Android* 17</span></div>
+</div>
+
+<div class="container">
+  <div class="doc-layout">
+    <aside class="sidebar">
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">Android* version</div>
+        <a href="getting-started-a17.html" class="active">Android* 17 (EC1)</a>
+        <a href="getting-started-a16.html">Android* 16 (Release 1.1)</a>
+      </div>
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">On this page</div>
+        <a href="#prerequisites">Prerequisites</a>
+        <a href="#build-environment">Set Up the Build Environment</a>
+        <a href="#download-build">Download and Build the Source Code</a>
+        <a href="#bios-settings">BIOS Settings</a>
+        <a href="#flashing">Flash and Boot Up the System</a>
+        <a href="#git-setup">Git Setup for Build Environment</a>
+        <a href="#references">References</a>
+      </div>
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">Android* 17 docs</div>
+        <a href="release-notes-a17.html">Release Notes</a>
+        <a href="developer-guide.html">Developer Guide</a>
+      </div>
+    </aside>
+
+    <main class="doc-content">
+      <div class="hero-cta">
+        <a href="getting-started-a17.html" class="btn btn-primary">Android* 17 &middot; Engineering Candidate 1</a>
+        <a href="getting-started-a16.html" class="btn btn-secondary">Android* 16 &middot; Release 1.1</a>
+      </div>
+      <p></p>
+      <span class="badge badge-new">Engineering Candidate 1 &middot; December 2026</span>
+      <h1 style="margin-top:16px;">Getting Started Guide</h1>
+      <p style="font-size:16px;">Edge Platforms &middot; Intel&reg; Core&trade; Series 3 processor (Code Named Wildcat Lake)</p>
+      <p>This guide provides instructions for building and installing the Android* 17 Base BSP Reference Release on Intel&reg; Core&trade; Series 3 processor (Code Named Wildcat Lake) for Edge Platforms.</p>
+      <div class="note"><strong>Note:</strong> The versions of the Android Common Kernel and AOSP open-source software components referenced in this release represent the Intel-validated baseline for the platform. Customers are encouraged to evaluate and integrate updates to these open-source components as they become available from the open-source community.</div>
+
+      <div class="note">Review the <a href="release-notes-a17.html">Release Notes</a> before proceeding with this guide.</div>
+
+      <h2 id="prerequisites">Prerequisites</h2>
+      <h3>Build Host</h3>
+      <ul>
+        <li>64-bit workstation running Ubuntu* 22.04 (Jammy Jellyfish)</li>
+        <li>Python 3.6 or later</li>
+        <li>At least 400 GB free disk space</li>
+        <li>64 GB of RAM recommended</li>
+        <li>High-speed Internet access</li>
+      </ul>
+      <h3>Target Hardware</h3>
+      <ul>
+        <li>Intel&reg; Core&trade; Series 3 processor (Code Named Wildcat Lake)</li>
+        <li>Minimum 400 GB storage</li>
+        <li>Flashed with the latest IFWI corresponding to the target platform (see table below)</li>
+        <li>High-speed network connectivity</li>
+      </ul>
+      <table class="table-spec">
+        <tr><th>Platform</th><th>Reference UEFI BIOS/IFWI Version</th><th>Document</th></tr>
+        <tr><td>Intel&reg; Core&trade; Series 3 processor (Code Named Wildcat Lake)</td><td><code>4260_56</code> (MR1)</td><td><a href="https://www.intel.com/content/www/us/en/secure/design/confidential/software-kits/kit-details.html?kitId=926367">926367</a></td></tr>
+      </table>
+      <div class="note"><strong>Note:</strong> Intel recommends building on Ubuntu* 22.04. See <a href="https://source.android.com/docs/setup/start/requirements">Establishing a Build Environment</a> on the AOSP website for other OS configurations.</div>
+
+      <h2 id="build-environment">Set Up the Build Environment</h2>
+      <p>The Android source code is distributed across multiple Git* repositories. The repo tool simplifies managing and synchronizing those repositories. If Git is not yet configured on your build machine, see <a href="#git-setup">Git Setup for Build Environment</a>.</p>
+      <p>Install the repo tool:</p>
+      <pre><code>mkdir -p ~/bin
+curl https://storage.googleapis.com/git-repo-downloads/repo &gt; ~/bin/repo
+chmod a+x ~/bin/repo
+export PATH=~/bin:$PATH</code></pre>
+      <p>Install required packages on Ubuntu 22.04 LTS:</p>
+      <pre><code>sudo apt-get update
+sudo apt-get install -y wget openjdk-8-jdk git ccache automake \
+   lzop bison gperf build-essential zip curl \
+   zlib1g-dev g++-multilib python3-networkx \
+   libxml2-utils bzip2 libbz2-dev libbz2-1.0 \
+   libghc-bzlib-dev squashfs-tools pngcrush \
+   schedtool dpkg-dev liblz4-tool make optipng maven \
+   libssl-dev bc bsdmainutils gettext python3-mako \
+   libelf-dev sbsigntool dosfstools mtools efitools \
+   python3-pystache git-lfs python-is-python3 flex clang \
+   fakeroot ncurses-dev xz-utils cryptsetup-bin \
+   apt-transport-https ca-certificates curl lsb-release \
+   rsync vim kmod glslang-tools \
+   software-properties-common cpio python3-pip ninja-build \
+   cutils cmake pkg-config xorriso mtools libjson-c-dev file pigz
+
+sudo apt-get install -y python-six libncurses5
+git lfs install
+
+sudo pip3 install meson==1.8.3 mako==1.1.0 dataclasses pycryptodome ply==3.11 pyyaml</code></pre>
+      <p>Install the Intel&reg; oneAPI dependencies required by the build environment:</p>
+      <pre><code>wget -O- https://apt.repos.intel.com/intel-gpg-keys/GPG-PUB-KEY-INTEL-SW-PRODUCTS.PUB \
+   | gpg --dearmor | sudo tee /usr/share/keyrings/oneapi-archive-keyring.gpg &gt; /dev/null &amp;&amp; \
+   echo "deb [signed-by=/usr/share/keyrings/oneapi-archive-keyring.gpg] https://apt.repos.intel.com/oneapi all main" \
+   | sudo tee /etc/apt/sources.list.d/oneAPI.list
+
+sudo dpkg --add-architecture i386
+sudo -E apt update
+
+sudo -E apt install -y \
+  intel-oneapi-ipp-devel-2021.10 \
+  intel-oneapi-mkl-devel-2021.1.1 \
+  intel-oneapi-ipp-devel-32bit-2021.10 \
+  intel-oneapi-mkl-devel-32bit-2021.1.1</code></pre>
+      <div class="note"><strong>Note:</strong> If you encounter network connectivity issues, use the following commands to bypass the network proxy settings. In some cases, the system may use the default <code>no_proxy</code> configuration; setting a dummy value overrides this behavior.</div>
+      <pre><code>unset no_proxy
+unset NO_PROXY
+export no_proxy=localhost
+export NO_PROXY=localhost</code></pre>
+      <p>After updating the <code>no_proxy</code> settings, run apt commands with the <code>-E</code> option:</p>
+      <pre><code>sudo -E apt update
+sudo -E apt install &lt;packages&gt;</code></pre>
+
+      <h2 id="download-build">Download and Build the Source Code</h2>
+      <p>Manifest for this release: <code>BM_BSP_2026_Q4_V1_A17.xml</code> (<a href="https://github.com/edge-aosp-bsp/manifest/blob/BM_BSP_2026_Q4_V1_A17/stable-build/A17/BM_BSP_2026_Q4_V1_A17.xml">GitHub</a>). The release manifests are available in the <a href="https://github.com/edge-aosp-bsp/manifest/tree/BM_BSP_2026_Q4_V1_A17/stable-build/A17/">stable-build/A17</a> directory.</p>
+      <p>Download the manifest, and then move it to your home directory:</p>
+      <pre><code>mv BM_BSP_2026_Q4_V1_A17.xml ~/.</code></pre>
+      <p>Create a working directory and download the source code:</p>
+      <pre><code>mkdir ~/android-bm
+cd ~/android-bm
+
+repo init -u https://github.com/edge-aosp-bsp/manifest.git
+mkdir .repo/manifests
+cp ~/BM_BSP_2026_Q4_V1_A17.xml .repo/manifests/.
+repo init -u https://github.com/edge-aosp-bsp/manifest.git -m BM_BSP_2026_Q4_V1_A17.xml
+
+repo sync -c --force-sync -j16
+repo forall -c git lfs pull</code></pre>
+      <div class="note">Synchronization can take a longer time. This behavior is expected. Adjust <code>-j</code> based on your preferred CPU cores.</div>
+
+      <h3>Build the Android Image</h3>
+      <p>Supported build targets are <code>caas-userdebug</code> and <code>caas-user</code>. The examples below use <code>caas-userdebug</code>, which is intended for development and debugging, including root access and debug tools. Use <code>caas-user</code> for a release-oriented configuration with reduced debugging capability.</p>
+      <div class="note"><strong>Note:</strong> Trusty and AVF are not available in this release. For the Trusty Build on Android* 16, see the <a href="getting-started-a16.html#download-build">Android* 16 Getting Started Guide</a>.</div>
+
+      <h3>Build Instructions</h3>
+      <pre><code>source build/envsetup.sh
+lunch caas-userdebug
+make flashfiles BASE_LINUX_INTEL_LTS2025_KERNEL=true -j16</code></pre>
+      <div class="note"><strong>Note:</strong> If the build fails with <code>mkdir: './pub': Read-only file system</code>, add <code>BUILD_BROKEN_SRC_DIR_IS_WRITABLE=true</code> to the make command and rebuild:
+      <pre><code>make flashfiles BASE_LINUX_INTEL_LTS2025_KERNEL=true BUILD_BROKEN_SRC_DIR_IS_WRITABLE=true -j16</code></pre></div>
+
+      <h3>Build Output</h3>
+      <p>The generated build output files are available in <code>~/android-bm/out/target/product/caas/</code>:</p>
+      <pre><code>find out -name *.tar.gz
+# out/target/product/caas/caas-releasefile-userdebug.iso.tar.gz
+# out/target/product/caas/caas-releasefiles-userdebug.tar.gz</code></pre>
+
+      <h2 id="bios-settings">BIOS Settings</h2>
+      <p>Verify that the BIOS settings match the values in the following table. These values are the default settings for the supported IFWI versions. Press the appropriate BIOS setup key (for example, F2, Del, or F12) during startup to access the BIOS Setup menu.</p>
+      <table class="table-spec">
+        <tr><th>Setting</th><th>Menu Path</th><th>Value</th></tr>
+        <tr><td>Intel (VMX) Virtualization</td><td>Intel Advanced Menu &rarr; CPU Configuration</td><td>Enabled</td></tr>
+        <tr><td>VT-d</td><td>Intel Advanced Menu &rarr; System Agent (SA) Configuration</td><td>Enabled</td></tr>
+        <tr><td>Intel&reg; TCC Mode</td><td>Intel Advanced Menu &rarr; Intel&reg; Time Coordinated Computing</td><td>Disabled</td></tr>
+        <tr><td>#AC Split Lock</td><td>Intel Advanced Menu &rarr; Intel&reg; Time Coordinated Computing</td><td>Disabled</td></tr>
+        <tr><td>OnBoard NIC</td><td>Intel Advanced Menu &rarr; PCH-IO Configuration &rarr; EFI Network</td><td>OnBoard NIC</td></tr>
+      </table>
+      <div class="note"><strong>Note:</strong> The steps may vary depending on the BIOS. Intel&reg; TCC Mode and #AC Split Lock are disabled by default because they are intended for real-time/deterministic workloads and are not required for standard Android BSP bring-up. Leave them disabled unless your use case specifically requires TCC.</div>
+
+      <h2 id="flashing">Flash and Boot Up the System</h2>
+      <h3>Step 1: Flash the Image to a USB Drive</h3>
+      <p>On Windows*, use <a href="https://rufus.ie/en/">Rufus</a> to write <code>caas-flashfile-&lt;variant&gt;.iso.zip</code> to a USB drive. On Ubuntu*, use <code>dd</code>:</p>
+      <pre><code>unzip caas-flashfile-userdebug.iso.zip
+dd if=./caas-flashfile-userdebug.iso of=/dev/sdc bs=1024M</code></pre>
+      <div class="note"><strong>Important:</strong> Replace <code>/dev/sdc</code> with your actual target USB device node.</div>
+      <h3>Step 2: Boot the System to Android</h3>
+      <ol>
+        <li>Insert the USB drive into the board.</li>
+        <li>Press <strong>F2</strong> while booting.</li>
+        <li>Navigate: Boot Maintenance &rarr; Boot Option Menu &rarr; Change Boot Order.</li>
+        <li>Set the USB drive as the first boot option, save (<strong>Fn + F4</strong>), and continue.</li>
+        <li>Proceed with installation, and wait for flashing to complete.</li>
+        <li>Remove the USB drive, and then reboot. Android will start automatically.</li>
+      </ol>
+
+      <h2 id="git-setup">Git Setup for Build Environment</h2>
+      <p>Git must be set up on your build machine to run <code>repo init</code>. Configure Git with your name and email address, and add proxy settings if you are behind a firewall:</p>
+      <pre><code>cd /home/$USER
+vi /home/$USER/.gitconfig</code></pre>
+      <p>Append the following lines to the <code>.gitconfig</code> file:</p>
+      <pre><code>[user]
+    email = &lt;your email&gt;
+    name = &lt;your name&gt;
+[http]
+    proxy = &lt;http_proxy&gt;
+[https]
+    proxy = &lt;https_proxy&gt;</code></pre>
+      <p>If required, create a symbolic link for Python 3 in the <code>/usr/bin</code> directory:</p>
+      <pre><code>sudo ln -sf /usr/bin/python3 /usr/bin/python</code></pre>
+
+      <h2 id="references">References</h2>
+      <table class="table-spec">
+        <tr><th>Document</th><th>Document No./Location</th></tr>
+        <tr><td>Android* 17 Base BSP Reference Release for Edge Platforms (supporting Intel&reg; Core&trade; Series 3 processor (Code Named Wildcat Lake)) - Release Notes</td><td><a href="release-notes-a17.html">Release Notes</a></td></tr>
+        <tr><td>Android Manifest File (BM_BSP_2026_Q4_V1_A17.xml)</td><td><a href="https://github.com/edge-aosp-bsp/manifest/blob/BM_BSP_2026_Q4_V1_A17/stable-build/A17/BM_BSP_2026_Q4_V1_A17.xml">GitHub</a></td></tr>
+        <tr><td>Intel&reg; Core&trade; Series 3 for Edge Platforms UEFI Reference BIOS/IFWI (4260_56) MR1</td><td><a href="https://www.intel.com/content/www/us/en/secure/design/confidential/software-kits/kit-details.html?kitId=926367">926367</a></td></tr>
+      </table>
+      <div class="note">Log in to the <a href="https://www.intel.com/content/www/us/en/resources-documentation/developer.html">Resource and Documentation Center</a> to search for and download the document numbers listed above. Contact your Intel field representative for access.</div>
+
+      <div class="note">For complete release information, see the <a href="release-notes-a17.html">Release Notes</a>, or submit a case at <a href="https://premiersupport.intel.com/">premiersupport.intel.com</a>. For legal notices, see the <a href="disclaimer.html">Disclaimer</a> page. Contact your Intel representative for support.</div>
+    </main>
+  </div>
+</div>
+
+<footer style="margin-top:64px;">
+  <div class="container">
+    <div><strong style="color:#fff;">edge-aosp-bsp</strong><br>Android BSP Reference Release Documentation</div>
+    <div class="legal">&copy; Intel Corporation. Intel, the Intel logo, and other Intel marks are trademarks of Intel Corporation or its subsidiaries. Other names and brands may be claimed as the property of others.</div>
+  </div>
+</footer>
+
+</body>
+</html>

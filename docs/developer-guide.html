@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Developer Guide | Android 16 Base BSP</title>
+<title>Developer Guide | Android* Base BSP</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="stylesheet" href="assets/style.css">
 </head>
@@ -10,7 +10,7 @@
 
 <nav class="nav-bar">
   <div class="container">
-    <div class="nav-logo">edge-aosp-bsp</div>
+    <div class="nav-logo"><img class="nav-logo-img" src="assets/intel-logo-classic-blue.svg" alt="Intel" width="51" height="20">edge-aosp-bsp</div>
     <ul class="nav-links">
       <li><a href="index.html">Overview</a></li>
       <li><a href="release-notes.html">Release Notes</a></li>
@@ -47,7 +47,7 @@
       <span class="badge badge-new">Release 1.1 &middot; September 2026</span>
       <h1 style="margin-top:16px;">Developer Guide</h1>
       <p style="font-size:16px;">Edge Platforms &middot; Intel&reg; Core&trade; Processor (14th Gen), Intel&reg; Processor N150, Intel&reg; Processor N250, and Intel&reg; Core&trade; 3 Processor N355</p>
-      <p>This Developer Guide provides implementation and validation information for the Android* 16 Base BSP Reference Release for Intel&reg; Core&trade; Processor (14th Gen) (code named Raptor Lake-S Refresh); and Intel&reg; Processor N150, Intel&reg; Processor N250, and Intel&reg; Core&trade; 3 Processor N355 (code named Twin Lake).</p>
+      <p>This Developer Guide provides implementation and validation information for the Android* 16 Base BSP Reference Release for Intel&reg; Core&trade; Processor (14th Gen) (code named Raptor Lake-S Refresh); and Intel&reg; Processor N150, Intel&reg; Processor N250, and Intel&reg; Core&trade; 3 Processor N355 (code named Twin Lake), and the Android* 17 Base BSP Reference Release for Intel&reg; Core&trade; Series 3 processor (Code Named Wildcat Lake). The Static Location Service applies to both releases. Trusty validation applies to Android* 16 only.</p>
 
       <h2 id="static-location-service">Static Location Service</h2>
       <p>This section provides guidance for application developers to read or write the device's statically configured location.</p>
@@ -87,8 +87,9 @@ ILocationControlService service = ILocationControlService.Stub.asInterface(binde
 service.setHalLocation(12.9716, 77.5946);</code></pre>
 
       <h2 id="trusty-validation">Validate Trusty Enablement</h2>
+      <p><strong>Applies to:</strong> Android* 16 only. Trusty is not available in the Android* 17 release.</p>
       <p>Trusty is a secure operating system that provides a Trusted Execution Environment (TEE) for Android and supports security services, including Gatekeeper and KeyMint. In this release, Trusty is supported only on Intel&reg; Core&trade; Processor (14th Gen). Use the following steps to confirm that Trusty is correctly enabled on the flashed device.</p>
-      <div class="note"><strong>Note:</strong> Run these checks using <code>adb</code> after the device has fully booted into Android. The image must be built with Trusty enabled (see the Trusty Build section of the <a href="getting-started.html#download-build">Getting Started Guide</a>).</div>
+      <div class="note"><strong>Note:</strong> Run these checks using <code>adb</code> after the device has fully booted into Android. The image must be built with Trusty enabled (see the Trusty Build section of the <a href="getting-started-a16.html#download-build">Getting Started Guide</a>).</div>
 
       <h3>Step 1: Verify the Trusty HAL Properties</h3>
       <p>Confirm that the Gatekeeper and Keystore hardware-selection properties are set to Trusty.</p>
@@ -120,7 +121,7 @@ system   728  1 0 23:18:10 ?  00:00:00 gatekeeperd /data/misc/gatekeeper</code><
       <p>The <code>gatekeeperd</code> process is expected, but its presence alone does not prove that Trusty is enabled. Verify that the Trusty-specific HAL executables shown above are also running.</p>
       <div class="note"><strong>Note:</strong> If any of the checks above fail, verify that the target platform is Intel&reg; Core&trade; Processor (14th Gen), and that <code>ENABLE_TRUSTY=true</code> was exported before running <code>lunch</code>.</div>
 
-      <div class="note">For release details, see <a href="release-notes.html">Release Notes</a>. For build and flashing instructions, see the <a href="getting-started.html">Getting Started Guide</a>. Contact your Intel representative or email to <a href="http://premiersupport.intel.com/">premiersupport.intel.com</a> for support.</div>
+      <div class="note">For release details, see <a href="release-notes.html">Release Notes</a>. For build and flashing instructions, see the <a href="getting-started.html">Getting Started Guide</a>. Contact your Intel representative or submit a case at <a href="https://premiersupport.intel.com/">premiersupport.intel.com</a> for support.</div>
     </main>
   </div>
 </div>
