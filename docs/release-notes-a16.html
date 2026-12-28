@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Release Notes | Android 16 Base BSP</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<nav class="nav-bar">
+  <div class="container">
+    <div class="nav-logo"><img class="nav-logo-img" src="assets/intel-logo-classic-blue.svg" alt="Intel" width="51" height="20">edge-aosp-bsp</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Overview</a></li>
+      <li><a href="release-notes.html" class="active">Release Notes</a></li>
+      <li><a href="getting-started.html">Getting Started</a></li>
+      <li><a href="developer-guide.html">Developer Guide</a></li>
+      <li><a href="support.html">Support</a></li>
+      <li><a href="disclaimer.html">Disclaimer</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="container">
+  <div class="breadcrumb"><a href="index.html">Overview</a><span class="sep">/</span><a href="release-notes.html">Release Notes</a><span class="sep">/</span><span class="current">Android* 16</span></div>
+</div>
+
+<div class="container">
+  <div class="doc-layout">
+    <aside class="sidebar">
+<div class="sidebar-group">
+<div class="sidebar-group-title">Android* version</div>
+<a href="release-notes-a17.html">Android* 17 (EC1)</a>
+<a href="release-notes-a16.html" class="active">Android* 16 (Release 1.1)</a>
+</div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">On this page</div>
+        <a href="#introduction">Introduction</a>
+        <a href="#terminology">Terminology</a>
+        <a href="#hardware-configuration">Hardware Configuration</a>
+        <a href="#release-information">Release Information</a>
+        <a href="#product-features">Product Features</a>
+        <a href="#reference-documents">Reference Documents</a>
+      </div>
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">Android* 16 docs</div>
+        <a href="getting-started-a16.html">Getting Started Guide</a>
+        <a href="developer-guide.html">Developer Guide</a>
+      </div>
+    </aside>
+
+    <main class="doc-content">
+<div class="hero-cta">
+<a href="release-notes-a17.html" class="btn btn-secondary">Android* 17 &middot; Engineering Candidate 1</a>
+<a href="release-notes-a16.html" class="btn btn-primary">Android* 16 &middot; Release 1.1</a>
+</div>
+<p></p>
+
+      <span class="badge badge-success">Release 1.1 &middot; September 2026</span>
+      <h1 style="margin-top:16px;">Release Notes</h1>
+      <p style="font-size:16px;">Edge Platforms &middot; Intel&reg; Core&trade; Processor (14th Gen), Intel&reg; Processor N150, Intel&reg; Processor N250, and Intel&reg; Core&trade; 3 Processor N355</p>
+
+      <h2 id="introduction">Introduction</h2>
+      <p>This document provides release-specific information about the Android* 16 Base BSP reference release for Intel&reg; Core&trade; Processor (14th Gen) (code named Raptor Lake-S Refresh); and Intel&reg; Processor N150, Intel&reg; Processor N250, and Intel&reg; Core&trade; 3 Processor N355 (code named Twin Lake), running Android* 16 in a bare-metal OS environment.</p>
+      <div class="note"><strong>Note:</strong> The versions of the Android Common Kernel and AOSP open-source software components referenced in this release represent the Intel-validated baseline for the platform. Customers are encouraged to evaluate and integrate updates to these open-source components as they become available from the open-source community.</div>
+      <p>For build and flashing instructions, see the <a href="getting-started-a16.html">Getting Started Guide</a>.</p>
+      <p><strong>Intended audience:</strong> OSVs and ISVs interested in using the Android* 16 Base BSP Reference Release for Edge Platforms to enable their customers.</p>
+      <p><strong>Customer support:</strong> Contact your Intel representative or submit an issue to <a href="https://premiersupport.intel.com/">premiersupport.intel.com</a>.</p>
+
+      <h2 id="terminology">Terminology</h2>
+      <table class="table-spec">
+        <tr><th>Term</th><th>Description</th></tr>
+        <tr><td>ADB</td><td>Android Debug Bridge</td></tr>
+        <tr><td>AOSP</td><td>Android Open Source Project</td></tr>
+        <tr><td>AVB</td><td>Android Verified Boot</td></tr>
+        <tr><td>BSP</td><td>Board Support Package</td></tr>
+        <tr><td>CODEC</td><td>Coder-Decoder</td></tr>
+        <tr><td>CRB</td><td>Customer Reference Board</td></tr>
+        <tr><td>DP</td><td>DisplayPort</td></tr>
+        <tr><td>EC</td><td>Engineering Candidate</td></tr>
+        <tr><td>HDMI</td><td>High-Definition Multimedia Interface</td></tr>
+        <tr><td>IFWI</td><td>Integrated Firmware Image</td></tr>
+        <tr><td>ISV</td><td>Independent Software Vendor</td></tr>
+        <tr><td>NVMe</td><td>Non-Volatile Memory Express</td></tr>
+        <tr><td>RDC</td><td>Resource and Documentation Center</td></tr>
+        <tr><td>RVP</td><td>Reference Validation Platform</td></tr>
+        <tr><td>Raptor Lake-S Refresh</td><td>Intel&reg; Core&trade; Processor (14th Gen)</td></tr>
+        <tr><td>TEE</td><td>Trusted Execution Environment</td></tr>
+        <tr><td>Twin Lake</td><td>Intel&reg; Processor N150, Intel&reg; Processor N250, and Intel&reg; Core&trade; 3 Processor N355</td></tr>
+      </table>
+
+      <h2 id="hardware-configuration">Hardware Configuration</h2>
+      <p><strong>Reference Validation Platform:</strong> SR14 Raptor Lake-S RVP</p>
+      <table class="table-spec">
+        <tr><th>Processor</th><th>Segment</th></tr>
+        <tr><td>Intel&reg; Core&trade; i3 processor 14100T</td><td>Edge</td></tr>
+        <tr><td>Intel&reg; Core&trade; i5 processor 14500T</td><td>Edge</td></tr>
+        <tr><td>Intel&reg; Core&trade; i7 processor 14700T</td><td>Edge</td></tr>
+      </table>
+      <p><strong>Customer Reference Board:</strong> Twin Lake CRB</p>
+      <table class="table-spec">
+        <tr><th>Processor</th><th>Segment</th></tr>
+        <tr><td>Intel&reg; Processor N150</td><td>Edge</td></tr>
+        <tr><td>Intel&reg; Processor N250</td><td>Edge</td></tr>
+        <tr><td>Intel&reg; Core&trade; 3 Processor N355</td><td>Edge</td></tr>
+      </table>
+
+      <h2 id="release-information">Release Information</h2>
+      <p><span class="badge badge-success">Release 1.1</span></p>
+      <ul>
+        <li><a href="https://github.com/edge-aosp-bsp/manifest/tree/BM_BSP_2026_Q3_V1_A16">Release 1.0</a></li>
+        <li><a href="https://github.com/edge-aosp-bsp/manifest/tree/BM_BSP_2026_Q2_V1_A16">Engineering Candidate 2 (EC2)</a></li>
+        <li><a href="https://github.com/edge-aosp-bsp/manifest/tree/BM_BSP_2026_Q1_V1_A16">Engineering Candidate 1 (EC1)</a></li>
+      </ul>
+      <h3>Software Configuration</h3>
+      <ul>
+        <li>Release 1.1 Manifest File: <a href="https://github.com/edge-aosp-bsp/manifest/blob/BM_BSP_2026_Q3_V2_A16/stable-build/A16/BM_BSP_2026_Q3_V2_A16.xml">BM_BSP_2026_Q3_V2_A16.xml</a></li>
+        <li>UEFI Reference BIOS:
+          <ul>
+            <li>Raptor Lake-S Refresh: Release Notes &amp; Package <a href="https://www.intel.com/content/www/us/en/secure/design/confidential/software-kits/kit-details.html?kitId=852225">852225</a></li>
+            <li>Twin Lake: Release Notes &amp; Package <a href="https://www.intel.com/content/www/us/en/secure/design/confidential/software-kits/kit-details.html?kitId=919389">919389</a></li>
+          </ul>
+        </li>
+      </ul>
+      <table class="table-spec">
+        <tr><th>Type</th><th>Description</th></tr>
+        <tr><td>Release Version</td><td>Release 1.1</td></tr>
+        <tr><td>Build Target</td><td>caas-userdebug, caas-user</td></tr>
+        <tr><td>RPL Tested Hardware</td><td>SR14 Raptor Lake-S DDR5 UDIMM 1DPC RVP and Intel&reg; Core&trade; Processor (14th Gen)</td></tr>
+        <tr><td>TWL Tested Hardware</td><td>Intel&reg; Processor N150, Intel&reg; Processor N250, and Intel&reg; Core&trade; 3 Processor N355</td></tr>
+        <tr><td>Android Version</td><td>Android 16</td></tr>
+        <tr><td>Kernel Version</td><td>6.12.92</td></tr>
+      </table>
+
+      <h2 id="product-features">Product Features</h2>
+      <table class="table-spec">
+        <tr><th>Category</th><th>Feature</th><th>Availability</th></tr>
+        <tr><td>Connectivity</td><td>Intel Wi-Fi* 6 and 7</td><td><span class="badge badge-success">Yes</span></td></tr>
+        <tr><td>Connectivity</td><td>Bluetooth&reg; 5.3 and 5.4</td><td><span class="badge badge-success">Yes</span></td></tr>
+        <tr><td>ADB</td><td>ADB over Ethernet</td><td><span class="badge badge-success">Yes</span></td></tr>
+        <tr><td>Media</td><td>Video playback</td><td><span class="badge badge-success">Yes</span></td></tr>
+        <tr><td>Display</td><td>eDP</td><td><span class="badge badge-success">Yes</span></td></tr>
+        <tr><td>Display</td><td>DP over USB Type-C</td><td><span class="badge badge-success">Yes</span></td></tr>
+        <tr><td>Display</td><td>Dual display</td><td><span class="badge badge-success">Yes</span></td></tr>
+        <tr><td>Audio</td><td>Audio - Onboard CODEC</td><td><span class="badge badge-success">Yes</span></td></tr>
+        <tr><td>Audio</td><td>Audio - USB 3.1</td><td><span class="badge badge-success">Yes</span></td></tr>
+        <tr><td>Audio</td><td>Audio - USB-C</td><td><span class="badge badge-success">Yes</span></td></tr>
+        <tr><td>Audio</td><td>Audio - Bluetooth&reg;</td><td><span class="badge badge-success">Yes</span></td></tr>
+        <tr><td>USB</td><td>USB-C</td><td><span class="badge badge-success">Yes</span></td></tr>
+        <tr><td>USB</td><td>USB 3.2</td><td><span class="badge badge-success">Yes</span></td></tr>
+        <tr><td>USB</td><td>USB 2.0</td><td><span class="badge badge-success">Yes</span></td></tr>
+        <tr><td>Ethernet</td><td>Ethernet</td><td><span class="badge badge-success">Yes</span></td></tr>
+        <tr><td>I/O</td><td>USB</td><td><span class="badge badge-success">Yes</span></td></tr>
+        <tr><td>I/O</td><td>Serial port</td><td><span class="badge badge-success">Yes</span></td></tr>
+        <tr><td>Storage</td><td>NVMe</td><td><span class="badge badge-success">Yes</span></td></tr>
+        <tr><td>Touch</td><td>eDP Touch</td><td><span class="badge badge-success">Yes</span></td></tr>
+        <tr><td>Camera</td><td>USB</td><td><span class="badge badge-success">Yes</span></td></tr>
+        <tr><td>Boot</td><td>Fast Boot / Secure Boot / AVB</td><td><span class="badge badge-success">Yes</span></td></tr>
+        <tr><td>OTA</td><td>OTA Enabled</td><td><span class="badge badge-success">Yes</span></td></tr>
+        <tr><td>Location</td><td>Static location service via API</td><td><span class="badge badge-success">Yes</span></td></tr>
+        <tr><td>Security</td><td>Security-Trusty-TEE</td><td><span class="badge badge-success">Yes</span></td></tr>
+      </table>
+
+      <h2 id="reference-documents">Reference Documents</h2>
+      <table class="table-spec">
+        <tr><th>Document</th><th>RDC Doc. No./Location</th></tr>
+        <tr><td>Android* 16 Base BSP Reference Release for Edge Platforms (supporting Intel&reg; Core&trade; Processor (14th Gen), Intel&reg; Processor N150, Intel&reg; Processor N250, and Intel&reg; Core&trade; 3 Processor N355) - Getting Started Guide</td><td><a href="https://github.com/edge-aosp-bsp/manifest/blob/BM_BSP_2026_Q3_V2_A16/Getting_Started.md">GitHub</a></td></tr>
+        <tr><td>Android Manifest File</td><td><a href="https://github.com/edge-aosp-bsp/manifest/blob/BM_BSP_2026_Q3_V2_A16/stable-build/A16/BM_BSP_2026_Q3_V2_A16.xml">GitHub</a></td></tr>
+        <tr><td>13th Gen Intel&reg; Core&trade; Processor and Intel&reg; Core&trade; Processor (14th Gen) (Code named Raptor Lake&#8209;S/S Refresh) for Edge Platforms Reference UEFI BIOS/IFWI IPU 2026.3 (ver 7117.51)</td><td><a href="https://www.intel.com/content/www/us/en/secure/design/confidential/software-kits/kit-details.html?kitId=852225">852225</a></td></tr>
+        <tr><td>Intel&reg; Processor N150 &amp; N250 and Intel&reg; Core&trade; 3 Processor N355 for Edge Applications, IPU 2026.3</td><td><a href="https://www.intel.com/content/www/us/en/secure/design/confidential/software-kits/kit-details.html?kitId=919389">919389</a></td></tr>
+      </table>
+      <div class="note">Log in to the <a href="https://www.intel.com/content/www/us/en/resources-documentation/developer.html">Resource and Documentation Center</a> to search for and download the document numbers listed in the table above. Contact your Intel field representative for access.</div>
+      <p>For legal notices, see the <a href="disclaimer.html">Disclaimer</a> page.</p>
+    </main>
+  </div>
+</div>
+
+<footer style="margin-top:64px;">
+  <div class="container">
+    <div><strong style="color:#fff;">edge-aosp-bsp</strong><br>Android BSP Reference Release Documentation</div>
+    <div class="legal">&copy; Intel Corporation. Intel, the Intel logo, and other Intel marks are trademarks of Intel Corporation or its subsidiaries. Other names and brands may be claimed as the property of others.</div>
+  </div>
+</footer>
+
+</body>
+</html>
